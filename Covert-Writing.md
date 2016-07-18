@@ -57,3 +57,17 @@ _\<search>_タグの**value="*"**がポイントで、このように指定す�
 このようにすると、名称が**ww**で始まって、かつ名称の6文字目から7文字目までが**st**である場合  
 値の6文字目から7文字目の**st**を**wt**に置換します。  
 この例のように_\<search>_タグを複数指定して、対象の絞込みを細かく指定することができます。
+
+#### 複数のカラムや行を一括で変換するパターン
+```xml
+<convert>
+    <rewrite value="gyg" column="ジョブ/ネット*" replace="eye*"/>
+    <rewrite value="h2g" column="ジョブ/ネット*" replace="f2e*"/>
+    <rewrite value="g2h" column="ジョブ/ネット*" replace="e2f*"/>
+    <rewrite value="g" column="ジョブ/ネット*" replace="e*"/>
+    <rewrite value="wyg" column="トリガ*" replace="wye*"/>
+    <rewrite value="h2g" column="トリガ*" replace="f2e*"/>
+</convert>
+```
+ネット.定義有効日.txtにはジョブ/ネット1, ジョブ/ネット2というように連番になっているカラムがありますが  
+上の例のように変換ルールを定義することで、簡単なルールで一括置換することができます。
